@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget – Smart Expense Tracker</title>
+    <meta name="description" content="Set monthly budget goals and track your spending against limits.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-wrap">
+                <div class="logo-icon">💰</div>
+                <div><h2>ExpenseTracker</h2><span>Smart Finance Manager</span></div>
+            </div>
+        </div>
+        <div class="sidebar-user">
+            <div class="user-avatar" id="sidebarAvatar">U</div>
+            <div class="user-info">
+                <div class="user-name"  id="sidebarName">Loading...</div>
+                <div class="user-email" id="sidebarEmail"></div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Main Menu</div>
+            <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+            <a href="expenses.html"  class="nav-item">💸 Expenses</a>
+            <a href="income.html"    class="nav-item">💵 Income</a>
+            <a href="budget.html"    class="nav-item active">🎯 Budget</a>
+            <div class="nav-section-title mt-2">Analytics</div>
+            <a href="reports.html"   class="nav-item">📈 Reports</a>
+            <div class="nav-section-title mt-2">Account</div>
+            <a href="profile.html"   class="nav-item">👤 Profile</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="nav-item w-100 border-0" id="logoutBtn"
+                    style="color:var(--danger); background:rgba(239,68,68,0.1);">
+                🚪 Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-bar">
+            <div>
+                <h1>🎯 Budget</h1>
+                <div class="breadcrumb">Home / Budget</div>
+            </div>
+            <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="page-content">
+
+            <div class="row g-3">
+
+                <!-- Set Budget Form -->
+                <div class="col-12 col-lg-5">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <span class="card-title">🎯 Set Monthly Budget</span>
+                        </div>
+                        <form id="budgetForm" novalidate>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <label class="form-label">Month</label>
+                                    <select class="form-select" id="budgetMonth">
+                                        <option value="1">January</option>
+                                        <option value="2">February</option>
+                                        <option value="3">March</option>
+                                        <option value="4">April</option>
+                                        <option value="5">May</option>
+                                        <option value="6">June</option>
+                                        <option value="7">July</option>
+                                        <option value="8">August</option>
+                                        <option value="9">September</option>
+                                        <option value="10">October</option>
+                                        <option value="11">November</option>
+                                        <option value="12">December</option>
+                                    </select>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label">Year</label>
+                                    <select class="form-select" id="budgetYear">
+                                        <option value="2024">2024</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2026">2026</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Budget Amount (₹) *</label>
+                                    <input type="number" class="form-control" id="budgetAmount"
+                                           min="1" step="0.01" placeholder="e.g. 15000" required>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn-primary-custom">
+                                        <i class="bi bi-bullseye me-2"></i>Save Budget
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Budget Tips -->
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <span class="card-title">💡 Budgeting Tips</span>
+                        </div>
+                        <div style="font-size:0.85rem; color:var(--text-muted);">
+                            <div class="mb-2">
+                                <strong style="color:var(--primary);">50/30/20 Rule</strong><br>
+                                50% Needs · 30% Wants · 20% Savings
+                            </div>
+                            <hr style="border-color:var(--border); margin:0.75rem 0;">
+                            <div class="mb-2">
+                                <strong style="color:var(--success);">✅ Track Daily</strong><br>
+                                Record every expense to stay on budget.
+                            </div>
+                            <hr style="border-color:var(--border); margin:0.75rem 0;">
+                            <div>
+                                <strong style="color:var(--warning);">⚠️ Alert Threshold</strong><br>
+                                You'll see an alert when spending reaches 80% of budget.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budget Status Panel -->
+                <div class="col-12 col-lg-7">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <span class="card-title">📊 Budget Status</span>
+                            <div class="d-flex gap-2 align-items-center">
+                                <select class="form-select form-select-sm" id="viewMonth"
+                                        style="width:auto; font-size:0.8rem;">
+                                    <option value="1">Jan</option>  <option value="2">Feb</option>
+                                    <option value="3">Mar</option>  <option value="4">Apr</option>
+                                    <option value="5">May</option>  <option value="6">Jun</option>
+                                    <option value="7">Jul</option>  <option value="8">Aug</option>
+                                    <option value="9">Sep</option>  <option value="10">Oct</option>
+                                    <option value="11">Nov</option> <option value="12">Dec</option>
+                                </select>
+                                <select class="form-select form-select-sm" id="viewYear"
+                                        style="width:auto; font-size:0.8rem;">
+                                    <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026">2026</option>
+                                </select>
+                                <button class="btn-sm-icon" id="loadBudgetBtn" style="white-space:nowrap; padding:0.3rem 0.8rem; font-size:0.8rem;">
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Budget Alert Banner -->
+                        <div class="budget-alert mb-4 d-none" id="budgetExceededAlert">
+                            <span style="font-size:1.5rem;">🚨</span>
+                            <div>
+                                <div style="font-weight:700; color:var(--danger);">Budget Exceeded!</div>
+                                <div style="font-size:0.82rem; color:var(--text-muted);">
+                                    You've gone over your budget. Review your spending.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Warning at 80% -->
+                        <div class="d-none mb-3" id="budgetWarningAlert"
+                             style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3);
+                                    border-radius:12px; padding:1rem 1.25rem; display:flex; align-items:center; gap:0.75rem;">
+                            <span style="font-size:1.5rem;">⚠️</span>
+                            <div>
+                                <div style="font-weight:700; color:var(--warning);">Approaching Budget Limit</div>
+                                <div style="font-size:0.82rem; color:var(--text-muted);">
+                                    You've used over 80% of your budget. Spend carefully!
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Budget Stats Grid -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-4">
+                                <div class="savings-card">
+                                    <div class="label">Budget Set</div>
+                                    <div class="value" id="budgetSet" style="color:var(--primary);">₹0</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="savings-card">
+                                    <div class="label">Spent</div>
+                                    <div class="value negative" id="budgetSpent">₹0</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="savings-card">
+                                    <div class="label">Remaining</div>
+                                    <div class="value positive" id="budgetRemaining">₹0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Budget Circle Indicator -->
+                        <div class="mb-4 text-center d-flex justify-content-center">
+                            <div id="react-budget-circle"></div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between mb-1">
+                                <small style="color:var(--text-muted); font-weight:600;">Spending Progress</small>
+                                <small id="budgetPct" style="font-weight:700; color:var(--warning);">0%</small>
+                            </div>
+                            <div class="progress-custom" style="height:14px;">
+                                <div class="progress-bar-custom" id="budgetBar" style="width:0%;"></div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between" style="font-size:0.75rem; color:var(--text-muted);">
+                            <span>₹0</span>
+                            <span id="budgetMax">₹0</span>
+                        </div>
+
+                        <!-- Not Set Message -->
+                        <div id="noBudgetMsg" class="empty-state d-none mt-3">
+                            <div class="empty-icon">🎯</div>
+                            <h4>No Budget Set</h4>
+                            <p>Set a budget for this month using the form on the left.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/budget.js"></script>
+</body>
+</html>

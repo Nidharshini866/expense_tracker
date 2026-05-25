@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports – Smart Expense Tracker</title>
+    <meta name="description" content="Visualize your spending with pie charts, bar charts, and savings reports.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-wrap">
+                <div class="logo-icon">💰</div>
+                <div><h2>ExpenseTracker</h2><span>Smart Finance Manager</span></div>
+            </div>
+        </div>
+        <div class="sidebar-user">
+            <div class="user-avatar" id="sidebarAvatar">U</div>
+            <div class="user-info">
+                <div class="user-name"  id="sidebarName">Loading...</div>
+                <div class="user-email" id="sidebarEmail"></div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Main Menu</div>
+            <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+            <a href="expenses.html"  class="nav-item">💸 Expenses</a>
+            <a href="income.html"    class="nav-item">💵 Income</a>
+            <a href="budget.html"    class="nav-item">🎯 Budget</a>
+            <div class="nav-section-title mt-2">Analytics</div>
+            <a href="reports.html"   class="nav-item active">📈 Reports</a>
+            <div class="nav-section-title mt-2">Account</div>
+            <a href="profile.html"   class="nav-item">👤 Profile</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="nav-item w-100 border-0" id="logoutBtn"
+                    style="color:var(--danger); background:rgba(239,68,68,0.1);">
+                🚪 Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-bar">
+            <div>
+                <h1>📈 Reports & Analytics</h1>
+                <div class="breadcrumb">Home / Reports</div>
+            </div>
+            <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="page-content">
+
+            <!-- Savings Summary Row -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="savings-card">
+                        <div class="label">Total Income</div>
+                        <div class="value positive" id="rptTotalIncome">₹0</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="savings-card">
+                        <div class="label">Total Expenses</div>
+                        <div class="value negative" id="rptTotalExpenses">₹0</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="savings-card">
+                        <div class="label">Total Savings</div>
+                        <div class="value" id="rptTotalSavings">₹0</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="savings-card">
+                        <div class="label">Monthly Savings</div>
+                        <div class="value" id="rptMonthlySavings">₹0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <!-- Pie Chart - Category Breakdown -->
+                <div class="col-12 col-lg-6">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <span class="card-title">🍕 Category-wise Expense Breakdown</span>
+                        </div>
+                        <div class="chart-container" style="height:300px;">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                        <div id="pieEmpty" class="empty-state d-none mt-2">
+                            <div class="empty-icon">📊</div>
+                            <h4>No expense data</h4>
+                            <p>Start adding expenses to see the breakdown</p>
+                        </div>
+                        <!-- Category Legend Table -->
+                        <div id="categoryLegend" class="mt-3" style="font-size:0.82rem;"></div>
+                    </div>
+                </div>
+
+                <!-- Bar Chart - Monthly Trend -->
+                <div class="col-12 col-lg-6">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <span class="card-title">📊 Monthly Expense Trend</span>
+                            <span style="font-size:0.78rem; color:var(--text-muted);">Last 6 months</span>
+                        </div>
+                        <div class="chart-container" style="height:300px;">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                        <div id="barEmpty" class="empty-state d-none mt-2">
+                            <div class="empty-icon">📈</div>
+                            <h4>No trend data</h4>
+                            <p>Add expenses over multiple months to see the trend</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Expense Report Table -->
+                <div class="col-12">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <span class="card-title">📋 Monthly Expense Summary</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table-custom">
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Total Expense (₹)</th>
+                                        <th>Progress</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="monthlyReportTable">
+                                    <tr><td colspan="3">
+                                        <div class="empty-state">
+                                            <div class="empty-icon">📋</div>
+                                            <h4>No report data</h4>
+                                        </div>
+                                    </td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard – Smart Expense Tracker</title>
+    <meta name="description" content="View your financial summary, income, expenses, and recent transactions.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- ── Sidebar ───────────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- Logo -->
+        <div class="sidebar-logo">
+            <div class="logo-wrap">
+                <div class="logo-icon">💰</div>
+                <div>
+                    <h2>ExpenseTracker</h2>
+                    <span>Smart Finance Manager</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Info -->
+        <div class="sidebar-user">
+            <div class="user-avatar" id="sidebarAvatar">U</div>
+            <div class="user-info">
+                <div class="user-name"  id="sidebarName">Loading...</div>
+                <div class="user-email" id="sidebarEmail"></div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Main Menu</div>
+            <a href="dashboard.html" class="nav-item active" id="nav-dashboard">
+                <span class="nav-icon">📊</span> Dashboard
+            </a>
+            <a href="expenses.html" class="nav-item" id="nav-expenses">
+                <span class="nav-icon">💸</span> Expenses
+            </a>
+            <a href="income.html" class="nav-item" id="nav-income">
+                <span class="nav-icon">💵</span> Income
+            </a>
+            <a href="budget.html" class="nav-item" id="nav-budget">
+                <span class="nav-icon">🎯</span> Budget
+            </a>
+            <div class="nav-section-title mt-2">Analytics</div>
+            <a href="reports.html" class="nav-item" id="nav-reports">
+                <span class="nav-icon">📈</span> Reports
+            </a>
+            <div class="nav-section-title mt-2">Account</div>
+            <a href="profile.html" class="nav-item" id="nav-profile">
+                <span class="nav-icon">👤</span> Profile
+            </a>
+        </nav>
+
+        <!-- Logout -->
+        <div class="sidebar-footer">
+            <button class="nav-item w-100 border-0" id="logoutBtn"
+                    style="color:var(--danger); background:rgba(239,68,68,0.1);">
+                <span class="nav-icon">🚪</span> Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- ── Main Content ───────────────────────────────────────────── -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div>
+                <h1>📊 Dashboard</h1>
+                <div class="breadcrumb">Home / Dashboard</div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div style="font-size:0.85rem; color:var(--text-muted);" id="currentDate"></div>
+                <div class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="page-content">
+
+            <!-- ── Stat Cards Row ──────────────────────────────────── -->
+            <div class="row g-3 mb-4">
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card income">
+                        <div class="card-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                        <div class="card-label">Total Income</div>
+                        <div class="card-value" id="totalIncome">₹0.00</div>
+                        <small style="color:var(--text-muted); font-size:0.75rem;">All time</small>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card expense">
+                        <div class="card-icon"><i class="bi bi-graph-down-arrow"></i></div>
+                        <div class="card-label">Total Expenses</div>
+                        <div class="card-value" id="totalExpenses">₹0.00</div>
+                        <small style="color:var(--text-muted); font-size:0.75rem;">All time</small>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card balance">
+                        <div class="card-icon"><i class="bi bi-wallet2"></i></div>
+                        <div class="card-label">Net Balance</div>
+                        <div class="card-value" id="netBalance">₹0.00</div>
+                        <small style="color:var(--text-muted); font-size:0.75rem;">Income – Expenses</small>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card budget-c">
+                        <div class="card-icon"><i class="bi bi-bullseye"></i></div>
+                        <div class="card-label">Monthly Budget</div>
+                        <div class="card-value" id="monthlyBudget">₹0.00</div>
+                        <small style="color:var(--text-muted); font-size:0.75rem;"
+                               id="budgetRemaining">Not set</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Budget Alert ────────────────────────────────────── -->
+            <div class="budget-alert mb-4 d-none" id="budgetAlertBanner">
+                <span style="font-size:1.5rem;">⚠️</span>
+                <div>
+                    <div style="font-weight:700; color:var(--danger);">Budget Exceeded!</div>
+                    <div style="font-size:0.85rem; color:var(--text-muted);">
+                        You've exceeded your monthly budget. Consider reducing spending.
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <!-- ── Monthly Summary ─────────────────────────────── -->
+                <div class="col-12 col-lg-5">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <span class="card-title">📅 This Month's Summary</span>
+                        </div>
+                        <!-- Monthly Progress -->
+                        <div class="mb-4 text-center">
+                            <div id="react-budget-circle" class="my-3 d-flex justify-content-center"></div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <small style="color:var(--text-muted);">Budget Used</small>
+                                <small id="budgetPct" style="color:var(--warning); font-weight:700;">0%</small>
+                            </div>
+                            <div class="progress-custom">
+                                <div class="progress-bar-custom" id="budgetProgressBar"
+                                     style="width:0%"></div>
+                            </div>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="savings-card">
+                                    <div class="label">Month Income</div>
+                                    <div class="value positive" id="monthlyIncome">₹0</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="savings-card">
+                                    <div class="label">Month Expense</div>
+                                    <div class="value negative" id="monthlyExpenses">₹0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Pie Chart -->
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <span class="card-title">🍕 Spending by Category</span>
+                        </div>
+                        <div class="chart-container" style="height:220px;">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                        <div id="pieEmpty" class="empty-state d-none">
+                            <div class="empty-icon">📊</div>
+                            <h4>No data yet</h4>
+                            <p>Add expenses to see category breakdown</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── Recent Transactions + Bar Chart ──────────────── -->
+                <div class="col-12 col-lg-7">
+                    <!-- Bar Chart -->
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <span class="card-title">📈 Monthly Expense Trend</span>
+                            <span style="font-size:0.78rem; color:var(--text-muted);">Last 6 months</span>
+                        </div>
+                        <div class="chart-container" style="height:200px;">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions -->
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <span class="card-title">🕒 Recent Transactions</span>
+                            <a href="expenses.html" style="font-size:0.8rem; color:var(--primary);">
+                                View all <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div id="recentTransactions">
+                            <div class="empty-state">
+                                <div class="empty-icon">💳</div>
+                                <h4>No transactions yet</h4>
+                                <p>Add your first expense to get started!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /page-content -->
+    </main><!-- /main-content -->
+</div><!-- /app-layout -->
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

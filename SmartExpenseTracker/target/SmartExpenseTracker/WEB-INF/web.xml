@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <!-- ================================================================
+         Smart Expense Tracker – Web Application Deployment Descriptor
+         ================================================================
+         This file maps URL patterns to Java Servlet classes.
+         Servlets use @WebServlet annotations so minimal config is needed.
+         ================================================================ -->
+
+    <display-name>Smart Expense Tracker</display-name>
+    <description>A full-stack expense tracking web application</description>
+
+    <!-- ── Welcome / Default Page ──────────────────────────────────── -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+    <!-- ── Session Configuration ────────────────────────────────────── -->
+    <session-config>
+        <!-- Session expires after 30 minutes of inactivity -->
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <!-- ── Error Pages ──────────────────────────────────────────────── -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/index.html</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/index.html</location>
+    </error-page>
+
+    <!--
+        NOTE: All Servlet mappings are handled via @WebServlet annotations
+        in the servlet classes, so no <servlet> tags are needed here.
+
+        Registered Servlet URL patterns:
+          /api/login      → LoginServlet.java
+          /api/register   → RegisterServlet.java
+          /api/logout     → LogoutServlet.java
+          /api/dashboard  → DashboardServlet.java
+          /api/expense    → ExpenseServlet.java
+          /api/income     → IncomeServlet.java
+          /api/budget     → BudgetServlet.java
+          /api/reports    → ReportServlet.java
+          /api/profile    → ProfileServlet.java
+    -->
+
+</web-app>
